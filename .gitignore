@@ -1,0 +1,117 @@
+﻿# Project 2: Deploying Java Web App with EC2, Maven, and GitHub
+
+## Project Overview
+End-to-end Java web application deployment with CI/CD practices.
+
+## Architecture
+\\\
+Developer → VS Code (SSH) → EC2 Instance → Maven Build → Deploy → GitHub Sync
+\\\
+
+## Prerequisites Installation
+\\\ash
+# On EC2 instance
+sudo yum update -y
+sudo yum install java-11-amazon-corretto-devel -y
+sudo yum install maven -y
+sudo yum install git -y
+\\\
+
+## VS Code Remote Setup
+1. Install 'Remote - SSH' extension
+2. Configure SSH config file
+3. Connect to EC2 instance
+4. Clone repository and start development
+
+## Maven Build Configuration
+\\\xml
+<project>
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.example</groupId>
+    <artifactId>webapp</artifactId>
+    <version>1.0.0</version>
+    
+    <properties>
+        <java.version>11</java.version>
+    </properties>
+    
+    <dependencies>
+        <!-- Spring Boot dependencies -->
+    </dependencies>
+    
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
+\\\
+
+## GitHub Integration
+\\\ash
+# Initialize git on EC2
+git init
+git remote add origin https://github.com/username/repo.git
+git add .
+git commit -m "Initial commit"
+git push -u origin main
+\\\
+
+## Deployment Script
+\\\ash
+#!/bin/bash
+# deploy.sh
+cd /home/ec2-user/webapp
+git pull origin main
+mvn clean package
+sudo systemctl restart webapp.service
+\\\
+"@ | Out-File -FilePath "projects/java-ec2-maven/README.md" -Encoding UTF8
+
+# Create .gitignore
+@"
+# AWS
+*.pem
+*.key
+*.ppk
+accessKeys.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+target/
+build/
+dist/
+*.jar
+*.war
+*.ear
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Backup files
+*.bak
+*.backup
